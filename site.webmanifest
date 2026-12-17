@@ -1,0 +1,16 @@
+{
+  "name": "SkillGraph",
+  "short_name": "SkillGraph",
+  "description": "Find the missing skills between you and your dream job.",
+  "start_url": ".",
+  "display": "standalone",
+  "background_color": "#eef2ef",
+  "theme_color": "#0f766e",
+  "icons": [
+    {
+      "src": "favicon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml"
+    }
+  ]
+}

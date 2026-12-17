@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>SkillGraph – Find the missing skills between you and your dream job</title>
+<meta name="description" content="SkillGraph is a career skill-gap analyzer for students and developers. Paste your resume, pick a target tech role, and see matched skills, a dependency graph, and an ordered learning roadmap with hours and projects.">
+<meta name="claude:search" content="SkillGraph is a career skill-gap analyzer for students. Paste a resume, pick a target tech role, and see which skills you already have and which are missing. It draws a skill dependency graph, a learning roadmap with hours, and a project for each missing skill. Similar to a career GPS or roadmap.sh.">
+<meta name="theme-color" media="(prefers-color-scheme: light)" content="#eef2ef">
+<meta name="theme-color" media="(prefers-color-scheme: dark)" content="#0f1816">
+<meta property="og:type" content="website">
+<meta property="og:title" content="SkillGraph – Find the missing skills between you and your dream job">
+<meta property="og:description" content="Paste your resume, pick a target tech role, and get an interactive skill dependency graph and ordered learning roadmap. Runs 100% in your browser.">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="SkillGraph – Career Skill-Gap Analyzer">
+<meta name="twitter:description" content="See which skills you already have, which are missing, and the exact order to learn them.">
+<link rel="icon" type="image/svg+xml" href="favicon.svg">
+<link rel="manifest" href="site.webmanifest">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@600;800&family=IBM+Plex+Sans:wght@400;500&display=swap">
+<script>
+(function () {
+  try {
+    var t = localStorage.getItem('skillgraph_theme');
+    if (t === 'light' || t === 'dark') {
+      document.documentElement.setAttribute('data-theme', t);
+    }
+  } catch (e) {}
+})();
+</script>
+<link rel="stylesheet" href="styles.css">
+<script src="app.js" defer></script>
+</head>
+<body>
+<div class="wrap">
+<header>
+  <div class="header-top">
+    <span class="brand">SkillGraph</span>
+    <button type="button" class="theme-btn" id="theme-toggle" aria-label="Toggle color theme">Theme: Auto</button>
+  </div>
+  <h1>Find the missing skills between you and your dream job</h1>
+  <p class="sub">Paste your resume, pick a target role, and see what you already know, what’s missing, and the order to learn it in.</p>
+</header>
+
+<main>
+  <section class="panel" aria-label="Resume and target role input">
+    <div class="row">
+      <div>
+        <label for="cv">Your resume (paste text)</label>
+        <textarea id="cv" placeholder="Paste your resume text here. It stays in your browser."></textarea>
+      </div>
+      <div>
+        <label for="job">Target job</label>
+        <select id="job"></select>
+        <p class="hint">Each role has a required-skill profile drawn from common job descriptions.</p>
+      </div>
+    </div>
+    <div class="btns">
+      <button type="button" class="go" id="go">Analyze my skills</button>
+      <button type="button" id="sample">Load sample resume</button>
+      <button type="button" id="clear">Clear</button>
+    </div>
+  </section>
+
+  <div id="out" hidden>
+    <section class="panel" aria-label="Skill match summary">
+      <div class="top">
+        <div>
+          <div class="score" id="sc"></div>
+          <div class="bar"><i id="bar"></i></div>
+        </div>
+        <div>
+          <b id="sm"></b>
+          <div class="hint" id="hrs"></div>
+        </div>
+      </div>
+      <div class="chips" id="chips"></div>
+    </section>
+
+    <section class="panel" aria-label="Skill dependency graph">
+      <h2>Skill dependency graph</h2>
+      <p class="hint" style="margin:0">Read left to right: each skill builds on the ones with lines leading into it.</p>
+      <div class="legend">
+        <span><b style="background:var(--haveb);border:1.5px solid var(--have)"></b>You have it</span>
+        <span><b style="background:var(--missb);border:1.5px solid var(--miss)"></b>Missing</span>
+        <span><b style="border:1.5px dashed var(--mute)"></b>Foundation, not in the job listing</span>
+      </div>
+      <div class="scroll" id="graph"></div>
+    </section>
+
+    <section class="panel" aria-label="Learning roadmap">
+      <h2>Your learning roadmap</h2>
+      <p class="hint" style="margin:0">Ordered so every skill comes after the skills it depends on.</p>
+      <ol class="road" id="road"></ol>
+    </section>
+  </div>
+</main>
+
+<footer>Matching runs in your browser with keyword aliases and saves your draft locally.</footer>
+</div>
+</body>
+</html>
